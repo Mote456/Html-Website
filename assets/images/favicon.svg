@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 135 125" width="100%" height="100%">
+  <defs>
+    <linearGradient id="favGradPrimary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="50%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#EC4899" />
+    </linearGradient>
+
+    <linearGradient id="favGradCyan" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4" />
+      <stop offset="100%" stop-color="#3B82F6" />
+    </linearGradient>
+
+    <filter id="favGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- 100% TRANSPARENT BACKGROUND -->
+
+  <!-- Monogram Symbol -->
+  <g transform="translate(4, 18)">
+    <!-- P Stem -->
+    <rect x="10" y="15" width="16" height="66" rx="6" fill="url(#favGradCyan)" />
+    
+    <!-- P Loop -->
+    <path d="M 26 15 H 52 C 66 15, 66 45, 52 45 H 26 V 32 H 50 C 54 32, 54 28, 50 28 H 26 Z" fill="url(#favGradPrimary)" filter="url(#favGlow)" />
+    
+    <!-- M Left Pillar -->
+    <rect x="58" y="15" width="16" height="66" rx="6" fill="url(#favGradCyan)" />
+    
+    <!-- M Center V Peak -->
+    <path d="M 58 15 L 80 54 L 102 15" fill="none" stroke="url(#favGradPrimary)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <!-- M Right Pillar -->
+    <rect x="102" y="15" width="16" height="66" rx="6" fill="url(#favGradPrimary)" />
+
+    <!-- Pulse Energy Spark -->
+    <circle cx="115" cy="15" r="5.5" fill="#EC4899" filter="url(#favGlow)" />
+    <circle cx="115" cy="15" r="2.5" fill="#FFFFFF" />
+  </g>
+</svg>
