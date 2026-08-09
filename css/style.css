@@ -491,8 +491,8 @@ img {
   align-items: center;
   padding: 6rem 0 7rem 0;
   position: relative;
-  background: linear-gradient(180deg, rgba(8, 12, 20, 0.55) 0%, rgba(8, 12, 20, 0.75) 100%),
-    url('../assets/images/HomeBG.png') center/cover no-repeat;
+  background: linear-gradient(180deg, rgba(8, 12, 20, 0.65) 0%, rgba(8, 12, 20, 0.82) 100%),
+    url('../assets/images/hero-bg-main.png') center/cover no-repeat;
   overflow: hidden;
   color: #FFFFFF !important;
 }
@@ -632,6 +632,7 @@ img {
   color: #FFFFFF !important;
   background: none !important;
   -webkit-background-clip: unset !important;
+  background-clip: unset !important;
   -webkit-text-fill-color: #FFFFFF !important;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
 }
