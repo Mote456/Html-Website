@@ -42,7 +42,49 @@
       <nav class="nav-menu">
         <a href="index.html" class="nav-link">Home</a>
         <a href="about.html" class="nav-link">About Us</a>
-        <a href="services.html" class="nav-link">Services</a>
+        <div class="nav-item dropdown">
+          <a href="services.html" class="nav-link">Services</a>
+          <button class="dropdown-toggle-btn" aria-label="Toggle Services Menu">
+            <i class="fas fa-chevron-down dropdown-arrow"></i>
+          </button>
+          <div class="dropdown-menu">
+            <a href="services.html#seo" class="dropdown-item">
+              <div class="dropdown-content">
+                <span class="dropdown-title">Enterprise Technical SEO</span>
+                <span class="dropdown-desc">Organic search dominance &amp; technical audits</span>
+              </div>
+            </a>
+            <a href="services.html#ppc" class="dropdown-item">
+              <div class="dropdown-content">
+                <span class="dropdown-title">Performance Paid Media</span>
+                <span class="dropdown-desc">High-ROAS Google, Meta &amp; LinkedIn ads</span>
+              </div>
+            </a>
+            <a href="services.html#cro" class="dropdown-item">
+              <div class="dropdown-content">
+                <span class="dropdown-title">Conversion Rate Optimization</span>
+                <span class="dropdown-desc">A/B testing, UX audits &amp; revenue scaling</span>
+              </div>
+            </a>
+            <a href="services.html#content" class="dropdown-item">
+              <div class="dropdown-content">
+                <span class="dropdown-title">Content Strategy &amp; Creation</span>
+                <span class="dropdown-desc">Data-driven copy engineering &amp; authority</span>
+              </div>
+            </a>
+            <a href="services.html#social" class="dropdown-item">
+              <div class="dropdown-content">
+                <span class="dropdown-title">Social Media &amp; Brand Growth</span>
+                <span class="dropdown-desc">Multi-channel brand scaling &amp; engagement</span>
+              </div>
+            </a>
+            <div class="dropdown-footer">
+              <a href="services.html" class="dropdown-footer-link">
+                <span>View All Services Matrix</span> <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
         <a href="portfolio.html" class="nav-link active">Portfolio</a>
         <a href="blog.html" class="nav-link">Blog</a>
         <a href="contact.html" class="nav-link">Contact</a>
@@ -65,7 +107,22 @@
     <nav class="mobile-nav-links">
       <a href="index.html">Home</a>
       <a href="about.html">About Us</a>
-      <a href="services.html">Services</a>
+      <div class="mobile-dropdown">
+        <div class="mobile-dropdown-header">
+          <a href="services.html">Services</a>
+          <button class="mobile-dropdown-toggle" aria-label="Toggle Services Submenu"><i
+              class="fas fa-chevron-down"></i></button>
+        </div>
+        <div class="mobile-dropdown-menu">
+          <a href="services.html#seo">Enterprise Technical SEO</a>
+          <a href="services.html#ppc">Performance Paid Media</a>
+          <a href="services.html#cro">Conversion Rate Optimization</a>
+          <a href="services.html#content">Content Strategy &amp; Creation</a>
+          <a href="services.html#social">Social Media &amp; Brand Growth</a>
+          <a href="services.html"
+            style="font-weight: 700; color: var(--accent-cyan); border-top: 1px dashed var(--border-color); padding-top: 0.5rem; margin-top: 0.25rem;">View All Services <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
       <a href="portfolio.html" class="active">Portfolio</a>
       <a href="blog.html">Blog</a>
       <a href="contact.html">Contact</a>

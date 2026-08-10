@@ -7,6 +7,8 @@
 document.addEventListener('DOMContentLoaded', () => {
   initThemeSwitcher();
   initMobileDrawer();
+  initDesktopDropdown();
+  initMobileDropdown();
   initActiveNav();
   initRoiCalculator();
   initPortfolioFilter();
@@ -100,15 +102,86 @@ function initMobileDrawer() {
 }
 
 /* ==========================================================================
+   2b. Desktop Navbar Dropdown Click Toggle
+   ========================================================================== */
+function initDesktopDropdown() {
+  const dropdownItems = document.querySelectorAll('.nav-item.dropdown');
+
+  dropdownItems.forEach(item => {
+    const toggleBtn = item.querySelector('.dropdown-toggle-btn');
+    if (!toggleBtn) return;
+
+    toggleBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+
+      const isOpen = item.classList.contains('show');
+
+      // Close all dropdowns
+      dropdownItems.forEach(d => d.classList.remove('show'));
+
+      // Toggle state
+      if (!isOpen) {
+        item.classList.add('show');
+      }
+    });
+
+    // Close when clicking any sub-link inside dropdown
+    const subLinks = item.querySelectorAll('.dropdown-menu a');
+    subLinks.forEach(subLink => {
+      subLink.addEventListener('click', () => {
+        item.classList.remove('show');
+      });
+    });
+  });
+
+  // Close when clicking outside anywhere on document
+  document.addEventListener('click', (e) => {
+    dropdownItems.forEach(item => {
+      if (!item.contains(e.target)) {
+        item.classList.remove('show');
+      }
+    });
+  });
+
+  // Close on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      dropdownItems.forEach(item => item.classList.remove('show'));
+    }
+  });
+}
+
+/* ==========================================================================
+   2c. Mobile Submenu Accordion Toggle
+   ========================================================================== */
+function initMobileDropdown() {
+  const mobileDropdowns = document.querySelectorAll('.mobile-dropdown');
+
+  mobileDropdowns.forEach(dropdown => {
+    const toggleBtn = dropdown.querySelector('.mobile-dropdown-toggle');
+    if (!toggleBtn) return;
+
+    toggleBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      dropdown.classList.toggle('open');
+    });
+  });
+}
+
+/* ==========================================================================
    3. Active Link Highlighting
    ========================================================================== */
 function initActiveNav() {
   const currentPath = window.location.pathname.split('/').pop() || 'index.html';
-  const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-links a');
+  const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-links > a, .mobile-dropdown-header > a');
 
   navLinks.forEach(link => {
     const href = link.getAttribute('href');
-    if (href === currentPath || (currentPath === '' && href === 'index.html')) {
+    if (!href) return;
+    const linkPath = href.split('#')[0];
+    if (linkPath === currentPath || (currentPath === '' && linkPath === 'index.html')) {
       link.classList.add('active');
     } else {
       link.classList.remove('active');
