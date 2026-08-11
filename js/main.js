@@ -16,6 +16,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initServiceEstimator();
   initFormsAndToast();
   initBackToTop();
+  initJourneyStepper();
+  initTestimonialSlider();
 });
 
 /* ==========================================================================
@@ -368,3 +370,129 @@ function initBackToTop() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 }
+
+/* ==========================================================================
+   10. Journey Horizontal Stepper Controls
+   ========================================================================== */
+function initJourneyStepper() {
+  const container = document.getElementById('journeyStepperScroll');
+  const prevBtn = document.getElementById('stepperPrevBtn');
+  const nextBtn = document.getElementById('stepperNextBtn');
+  const nodeBtns = document.querySelectorAll('.stepper-node-btn');
+
+  if (!container) return;
+
+  const cardWidth = 360;
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      container.scrollBy({ left: -cardWidth, behavior: 'smooth' });
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      container.scrollBy({ left: cardWidth, behavior: 'smooth' });
+    });
+  }
+
+  nodeBtns.forEach((btn, index) => {
+    btn.addEventListener('click', () => {
+      nodeBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cards = container.querySelectorAll('.stepper-card');
+      if (cards[index]) {
+        cards[index].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+      }
+    });
+  });
+
+  container.addEventListener('scroll', () => {
+    const cards = container.querySelectorAll('.stepper-card');
+    const scrollLeft = container.scrollLeft;
+    cards.forEach((card, index) => {
+      const cardLeft = card.offsetLeft - container.offsetLeft;
+      if (Math.abs(scrollLeft - cardLeft) < 180) {
+        nodeBtns.forEach(b => b.classList.remove('active'));
+        if (nodeBtns[index]) nodeBtns[index].classList.add('active');
+      }
+    });
+  });
+}
+
+/* ==========================================================================
+   12. Testimonial Single Spotlight Slider
+   ========================================================================== */
+function initTestimonialSlider() {
+  const slides = document.querySelectorAll('.testimonial-slide');
+  const prevBtn = document.getElementById('testimonialPrevBtn');
+  const nextBtn = document.getElementById('testimonialNextBtn');
+  const dots = document.querySelectorAll('.testimonial-dot');
+
+  if (!slides.length) return;
+
+  let currentIndex = 0;
+  let autoTimer = null;
+
+  function showSlide(index) {
+    if (index < 0) index = slides.length - 1;
+    if (index >= slides.length) index = 0;
+    currentIndex = index;
+
+    slides.forEach((slide, i) => {
+      if (i === currentIndex) {
+        slide.classList.add('active');
+      } else {
+        slide.classList.remove('active');
+      }
+    });
+
+    dots.forEach((dot, i) => {
+      if (i === currentIndex) {
+        dot.classList.add('active');
+      } else {
+        dot.classList.remove('active');
+      }
+    });
+  }
+
+  function startAutoPlay() {
+    stopAutoPlay();
+    autoTimer = setInterval(() => {
+      showSlide(currentIndex + 1);
+    }, 6000);
+  }
+
+  function stopAutoPlay() {
+    if (autoTimer) clearInterval(autoTimer);
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      showSlide(currentIndex - 1);
+      startAutoPlay();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      showSlide(currentIndex + 1);
+      startAutoPlay();
+    });
+  }
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', (e) => {
+      const slideIdx = parseInt(e.currentTarget.getAttribute('data-slide'), 10);
+      if (!isNaN(slideIdx)) {
+        showSlide(slideIdx);
+        startAutoPlay();
+      }
+    });
+  });
+
+  startAutoPlay();
+}
+
+
+
